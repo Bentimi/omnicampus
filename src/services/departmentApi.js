@@ -36,6 +36,18 @@ const editDepartment = async (departmentId, formData) => {
         throw new Error(err);
     }
 }
+
+const departmentStatus = async (departmentId) => {
+    try {
+        const res = await api.put(`/department/${departmentId}`);
+        const msg = res?.data?.message;
+        return res?.data;
+    } catch (e) {
+        const err = e.response?.data?.message;
+        console.log(err);
+        throw new Error(err);
+    }
+}
 export {
     addDepartment,
     allDepartment,
