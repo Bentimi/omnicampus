@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Modal from '../../components/Modal';
 import AddFaculty from '../../components/faculty/AddFaculty';
 import { formatDate } from '../../services/formatDate';
-import { Activity, ActivityIcon, CheckCircle, CheckCircle2Icon, Edit2Icon, Eye, Sigma, Trash2Icon, X, XCircleIcon } from 'lucide-react';
+import { Activity, ActivityIcon, CheckCircle, CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, Trash2Icon, X, XCircleIcon } from 'lucide-react';
 import StatCards from '../../components/cards/StatCards';
 import ViewFaculty from '../../components/faculty/ViewFaculty';
 import FacultyStatusModal from '../../components/faculty/FacultyStatusModal';
@@ -112,14 +112,17 @@ const FacultyPage = () => {
             <StatCards number={isFaculty?.total} text='text-blue-600' 
             icon={<Sigma color='blue' size={50} />} title='Total'
             />
+            <StatCards number={isFaculty?.total} text='text-blue-600' 
+            icon={<Sigma color='blue' size={50} />} title='Total'
+            />
           </div>
         </div>
 
         <div className='flex justify-end'>
           <button type="button"
-          className='h-12 w-38 border rounded-lg border-blue-900 text-blue-900 font-semibold transition-colors ease-in-out duration-700 delay-150 cursor-pointer hover:bg-blue-900 hover:text-omni-light flex items-center justify-center gap-2 text-sm lg:text-lg'
+          className='h-12 w-fit p-1 border rounded-lg border-blue-900 text-blue-900 font-semibold transition-colors ease-in-out duration-700 delay-150 cursor-pointer hover:bg-blue-900 hover:text-omni-light flex items-center justify-center gap-2 text-sm lg:text-lg'
           onClick={handleAddModal}>
-            Add Faculty
+            <span><Plus size={18} /></span> <span className='flex'>Add Faculty</span>
           </button>
         </div>
 

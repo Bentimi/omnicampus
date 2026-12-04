@@ -5,7 +5,8 @@ import TableWrapper from '../../components/Table/TableWrapper';
 import { useQuery } from '@tanstack/react-query';
 import { allDepartment } from '../../services/departmentApi';
 import { formatDate } from '../../services/formatDate';
-import { CheckCircle2Icon, Edit2Icon, Eye, XCircleIcon } from 'lucide-react';
+import { CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, XCircleIcon } from 'lucide-react';
+import StatCards from '../../components/cards/StatCards';
 
 const DepartmentPage = () => {
   const [isAddEditModal, setIsAddEditModal] = useState(false);
@@ -29,7 +30,8 @@ const DepartmentPage = () => {
     }
   }, [departmentData])
 
-  const department_Data = isDepartment || []
+  console.log(isDepartment)
+  const department_Data = isDepartment?.departments || []
   // console.log(department_Data)
 
 
@@ -89,14 +91,29 @@ const DepartmentPage = () => {
   }))
   return (
     <>
-    <div className='p-6'>
-      <div>DepartmentPage</div>
+    <div className='p-6 flex flex-col space-y-6'>
+      <div className='grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2'>
+        <StatCards
+        number={isDepartment?.total} text='text-blue-600' 
+        icon={<Sigma color='blue' size={50} />} title='Total'
+        />
+        <StatCards
+        number={isDepartment?.activeTotal} text='text-green-800' 
+        icon={<CheckCircle2Icon color='green' size={50} />} title='Active'
+        />
+        <StatCards
+        number={isDepartment?.inActiveTotal} text='text-red-600' 
+        icon={<XCircleIcon color='red' size={50} />} title='Inactive'
+        />
+        <StatCards />
+      </div>
 
       <div className='flex justify-end items-center'>
         <button 
+        className='h-12 w-fit p-1 border rounded-lg border-blue-900 text-blue-900 font-semibold transition-colors ease-in-out duration-700 delay-150 cursor-pointer hover:bg-blue-900 hover:text-omni-light flex items-center justify-center gap-1 text-sm lg:text-lg'
         type="button"
         onClick={handleAddModal}
-        >Add Department</button>
+        > <span><Plus size={18} /></span> <span className='flex'>Add Department</span></button>
       </div>
 
       <TableWrapper 
