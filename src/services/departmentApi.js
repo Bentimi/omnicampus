@@ -39,7 +39,7 @@ const editDepartment = async (departmentId, formData) => {
 
 const departmentStatus = async (departmentId) => {
     try {
-        const res = await api.put(`/department/${departmentId}`);
+        const res = await api.patch(`/department/${departmentId}`);
         const msg = res?.data?.message;
         return res?.data;
     } catch (e) {
@@ -51,5 +51,6 @@ const departmentStatus = async (departmentId) => {
 export {
     addDepartment,
     allDepartment,
-    editDepartment
+    editDepartment,
+    departmentStatus
 }
