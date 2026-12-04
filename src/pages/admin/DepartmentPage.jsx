@@ -7,12 +7,14 @@ import { allDepartment } from '../../services/departmentApi';
 import { formatDate } from '../../services/formatDate';
 import { CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, XCircleIcon } from 'lucide-react';
 import StatCards from '../../components/cards/StatCards';
+import DepartmentActivation from '../../components/department/DepartmentActivation';
 
 const DepartmentPage = () => {
   const [isAddEditModal, setIsAddEditModal] = useState(false);
   const [status, setStatus] = useState(null);
   const [isDepartment, setIsDepartment] = useState(null);
   const [isDepartmentItem, setIsDepartmentItem] = useState(null);
+  const [isActivation, setIsActivation] = useState(false);
 
   const columnHeaders = ['S/N', 'Name', 'Status', 'CreatedAt','Actions'];
   const tableKeys = ['sn', 'name', 'status', 'createdAt', 'actions'];
@@ -30,7 +32,7 @@ const DepartmentPage = () => {
     }
   }, [departmentData])
 
-  console.log(isDepartment)
+  // console.log(isDepartment)
   const department_Data = isDepartment?.departments || []
   // console.log(department_Data)
 
@@ -48,7 +50,8 @@ const DepartmentPage = () => {
   }
 
   const handleStatus = (data) => {
-    
+    setIsActivation(true)
+    setIsDepartmentItem(data)
   }
 
   const handleView = (data) => {
@@ -132,6 +135,14 @@ const DepartmentPage = () => {
         status={status}
         data={isDepartmentItem}
         />}
+      />
+      <Modal 
+      isOpen={isActivation}
+      onClose={() => setIsActivation(false)}
+      children={<DepartmentActivation 
+      onClose={() => setIsActivation(false)}
+      data={isDepartmentItem}
+      />}
       />
     </>
   )
