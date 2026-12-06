@@ -5,7 +5,6 @@ import Spinner from "../Spinner"
 import { Ban, CheckCircle, TriangleAlert } from "lucide-react"
 
 const DepartmentActivation = ({ onClose, data }) => {
-    console.log(data)
 
     const queryClient = useQueryClient()
     const mutation = useMutation({

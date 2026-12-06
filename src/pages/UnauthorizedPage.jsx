@@ -14,6 +14,7 @@ const UnauthorizedPage = () => {
         await logout()
         navigate('/login')
     }
+    
   return (
     <div className='h-screen items-center flex justify-center overflow-none'>
           <div className='shadow-lg dark:shadow-omni-light/10 w-full max-w-md h-fit flex flex-col gap-3 p-4 justify-center items-center rounded-lg'>
