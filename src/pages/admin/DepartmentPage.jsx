@@ -98,7 +98,7 @@ const DepartmentPage = () => {
   return (
     <>
     <div className='p-6 flex flex-col space-y-6'>
-      <div className='grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2'>
+      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2'>
         <StatCards
         number={isDepartment?.total} text='text-blue-600' 
         icon={<Sigma color='blue' size={50} />} title='Total'

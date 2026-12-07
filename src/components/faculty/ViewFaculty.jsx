@@ -7,7 +7,7 @@ const ViewFaculty = ({ data, onClose }) => {
     onClose();
   }
   return (
-    <div className='flex flex-col gap-2 w-[20em] lg:w-[30em] p-2'>
+    <div className='flex flex-col gap-2 w-[20em] md:w-[30em] p-2'>
         {/* <div>ViewFaculty</div>
         {data?._id}
         {data?.faculty}
@@ -23,7 +23,7 @@ const ViewFaculty = ({ data, onClose }) => {
           <button type="button" onClick={handleClose} className='text-red-600 hover:text-red-500 font-semibold border rounded-lg hover:scale-105 cursor-pointer'><X /></button>
         </div>
 
-        <main className='grid grid-cols-1 lg:grid-cols-2 gap-3'>
+        <main className='grid grid-cols-1 md:grid-cols-2 gap-3'>
           <div>
             <p className='text-gray-400 text-md font-semibold'>Faculty Name</p>
             <h1 className='font-semibold'>{data?.faculty}</h1>

@@ -75,7 +75,7 @@ const TableWrapper = ({ header=[], keys=[], tableData=[], loading, filter=[] }) 
   return (
     <>
       <div className="p-4 shadow-2xl bg-transparent dark:shadow-omni-light/10 rounded-xl my-5">
-        <div className="flex justify-between py-4">
+        <div className="flex flex-col md:flex-row justify-between py-4">
           <div>
             <div className="flex gap-2 items-center">
             <p className="dark:text-gray-400">Show</p>
@@ -100,7 +100,7 @@ const TableWrapper = ({ header=[], keys=[], tableData=[], loading, filter=[] }) 
           </div>
           </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col md:flex-row gap-2">
           <div>
             <select 
             disabled={!tableData?.length > 0}
@@ -128,7 +128,7 @@ const TableWrapper = ({ header=[], keys=[], tableData=[], loading, filter=[] }) 
        </div>
 
        <section>
-        <div className='flex justify-between items-center py-4'>
+        <div className='flex flex-col lg:flex-row space-y-2 justify-between items-center py-4'>
           <div className="dark:text-gray-200">
           Showing{" "}
             <span className="font-medium text-gray-900 dark:text-gray-100">
@@ -147,7 +147,7 @@ const TableWrapper = ({ header=[], keys=[], tableData=[], loading, filter=[] }) 
                  <button
             onClick={() => setIsPage((p) => Math.max(1, p - 1))}
             disabled={safePage === 1}
-            className="p-1.5 rounded-md hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="p-1.5 rounded-md hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed hidden lg:block"
             aria-label="Previous page"
           >
               Previous
@@ -200,7 +200,7 @@ const TableWrapper = ({ header=[], keys=[], tableData=[], loading, filter=[] }) 
                 <button
             onClick={() => setIsPage((p) => Math.min(totalPages, p + 1))}
             disabled={safePage === totalPages || filteredData.length === 0}
-            className="p-1.5 rounded-md border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="p-1.5 rounded-md border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed hidden lg:block"
             aria-label="Next page"
           >
                 Next

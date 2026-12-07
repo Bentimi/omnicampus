@@ -9,7 +9,7 @@ const ViewDepartmentModal = ({ onClose, data }) => {
     }
   return (
     <>
-        <div className='w-80 lg:w-100 h-fit space-y-2.5'>
+        <div className='w-80 md:w-100 h-fit space-y-2.5'>
             <div className='flex justify-between'>
                 <h1 className='font-semibold'>Department Details</h1>
                 <button
@@ -18,7 +18,7 @@ const ViewDepartmentModal = ({ onClose, data }) => {
                 className='cursor-pointer text-red-500 hover:scale-110 border-red-500 border rounded-lg'
                 ><X /></button>
             </div>
-            <main className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
+            <main className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                 <div>
                     <p className='label'>Faculty Name</p>
                     <h1 className='font-semibold'>{data?.department}</h1>
