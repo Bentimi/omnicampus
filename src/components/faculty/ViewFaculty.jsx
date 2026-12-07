@@ -41,6 +41,10 @@ const ViewFaculty = ({ data, onClose }) => {
             <h1 className='font-semibold'>{data?.faculty}</h1>
           </div>
           <div>
+            <p className='text-gray-400 text-md font-semibold'>Date Created</p>
+            <h1 className={`font-semibold`}>{formatDate(data?.createdAt)}</h1>
+          </div>
+          <div>
             <p className='text-gray-400 text-md font-semibold'>Status</p>
             <h1 className={`font-semibold w-[5em] text-center rounded-md p-2 ${data?.isActive ? 'text-green-500 bg-green-100' : 'text-red-500 bg-red-100'}`}>{data?.isActive? 'Active' : 'Inactive'}</h1>
           </div>
