@@ -38,6 +38,7 @@ const get_Users = async (page=1, pageSize=5, search='') => {
 
 const edit_User = async (formData, userId) => {
     try {
+        console.log(formData)
         const res = await api.patch(`/account/${userId}`, formData)
         return res?.data
     } catch (e) {

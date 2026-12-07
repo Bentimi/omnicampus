@@ -135,7 +135,7 @@ const UsersPage = () => {
             selector: (row) => row?.department,
             cell: (row) => (
             <div className="flex items-center gap-2 font-semibold mx-auto">
-           {row?.department ? row?.department : '-'} 
+           {row?.department ? row?.department?.department : '-'} 
             </div>
       ),
         },

@@ -9,6 +9,8 @@ import ProfileButton from './ProfileButton'
 const ProfileCards = ({ user }) => {
     const [isEditModal, setIsEditModal] = useState(false);
     const [isDeactivateModal, setIsDeactivateModal] = useState(false);
+
+    console.log(user)
   return (
     <>
        <div className='grid grid-cols-1 lg:grid-cols-2 items-center gap-5 p-4'>
@@ -54,7 +56,7 @@ const ProfileCards = ({ user }) => {
                 </div>
                 <div>
                     <p className='text-gray-400 text-md font-semibold'>Department</p>
-                    <h1 className='font-semibold text-lg'>{user?.department ? user.department : 'Not Provided'}</h1>
+                    <h1 className='font-semibold text-lg'>{user?.department ? user?.department?.department : 'Not Provided'}</h1>
                 </div>
                 <div>
                     <p className='text-gray-400 text-md font-semibold'>Last LogIn</p>

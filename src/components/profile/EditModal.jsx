@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { edit_User } from '../../services/userApi'
 import { formatDate } from '../../services/formatDate'
 import { getFaculties } from '../../services/facultyApi'
+import { toast } from 'react-toastify'
 
 const EditModal = ({ user, onClose }) => {
     const [isFaculty, setIsFaculty] = useState(null);
@@ -21,36 +22,45 @@ const EditModal = ({ user, onClose }) => {
         }
     }, [FacultyData])
 
-    console.log(FacultyData)
 
-    // console.log(user)
-    const { register, handleSubmit, control, reset, formState: { 
+    const { register, handleSubmit, control, reset, resetField, watch, formState: { 
         isSubmitted, isLoading, errors 
     } } = useForm({
         mode: 'onChange',
         defaultValues: {
-            first_name: user?.first_name || "",
-            last_name: user?.last_name || "",
-            email: user?.email || "",
-            gender: user?.gender || "",
-            marital_status: user?.marital_status || "",
-            phone_number: user?.phone_number || "",
-            next_Of_Kin: user?.next_Of_Kin || "",
-            next_Of_Kin_Number: user?.next_Of_Kin_Number || "",
-            next_Of_Kin_Relationship: user?.next_Of_Kin_Relationship || "",
-            state_Of_Origin: user?.state_Of_Origin || "",
-            country: user?.country || "",
-            address: user?.address || "",
-            faculty: user?.department?.faculty?._id || "",
-            department: user?.department?._id || "",
+            first_name: "",
+            last_name: "",
+            email: "",
+            gender: "",
+            marital_status: "",
+            phone_number: "",
+            next_Of_Kin: "",
+            next_Of_Kin_Number: "",
+            next_Of_Kin_Relationship: "", next_Of_Kin_Relationship:"",
+            state_Of_Origin: "",
+            country: "",
+            address: "",
+            faculty: "",
+            department:  "",
             // image: user?.image || "",
-            dob: user?.dob ? formatDate(user.dob, 'normal') : ""
+            dob: ""
         }
     } )
 
 
+    const facultyRegister = register('faculty', {
+        required: 'Field is required'
+    })
+    const facultyValue = watch('faculty');
+    // console.log(facultyValue)
+
+    const selectedDepartment = isFaculty?.faculty?.find((item) => item._id === user?.department?.faculty)
+
+    const availableDepartment = isFaculty?.faculty?.find((item) => item.faculty === facultyValue)
+
+    console.log(selectedDepartment?.faculty)
     useEffect(() => {
-        if (user) {
+        if (user && isFaculty) {
             reset({
                 first_name: user?.first_name || "",
                 last_name: user?.last_name || "",
@@ -64,13 +74,15 @@ const EditModal = ({ user, onClose }) => {
                 state_Of_Origin: user?.state_Of_Origin || "",
                 country: user?.country || "",
                 address: user?.address || "",
-                faculty: user?.department?.faculty?._id || "",
-                department: user?.department?._id || "",
+                faculty: selectedDepartment?.faculty || "",
+                department: user?.department?.department || "",
                 dob: user?.dob ? formatDate(user.dob, 'normal') : ""
             })
         }
-    }, [user, reset])
+    }, [user, isFaculty, reset])
 
+
+    // console.log(availableDepartment)
 
     const fields = [
         {name: 'first_name', label: 'First Name', type: 'text', logo: <User size={18} />},
@@ -109,7 +121,7 @@ const EditModal = ({ user, onClose }) => {
     }
   return (
     <div className={`${onClose ? 'block' : 'hidden'}`}>
-    <span className='flex items-center justify-between text-2xl font-semibold py-3 dark:text-omni-light'>
+    <span className='flex items-center justify-between text-2xl font-semibold py-3 dark:text-omni-light w-[20em] lg:w-[25em]'>
         <span className='flex items-center gap-2'>
             <Edit />
             EditModal
@@ -181,40 +193,42 @@ const EditModal = ({ user, onClose }) => {
             {errors?.gender?.message && <small className='error'>{errors?.gender?.message}</small>}
             </div>
 
-            <div className='grid grid-cols-1 gap-1'>
+            <div className='flex flex-col gap-2'>
             <label htmlFor="faculty" className='label'>Faculty</label>
             <select className={`dark:bg-omni-light border-2 border-gray-300 h-10 p-2 rounded-lg transition-colors duration-200 focus:outline-none cursor-pointer ${errors?.faculty ? 'error-input' : 'focus:ring-omni-accent/20 focus:border-omni-accent'}`} name='faculty' 
-                    {...register('faculty', {
-                      required: 'Field is required'
-                    })}
+                    {...facultyRegister}
+                    onChange={(e) => {
+                        facultyRegister.onChange(e);
+                        resetField('department', { defaultValue: '' })
+                    }}
             disabled={mutation.isPending} 
             >
               <option value=''>Select an option</option>
               {
                 isFaculty?.faculty.map((d,i) => (
-                  <option value={d?._id} key={i}>{d?.faculty}</option>
+                  <option value={d?.faculty} key={i}>{d?.faculty}</option>
                 ))
               }
             </select>
             {errors?.faculty?.message && ( <small className='error'>{errors?.faculty?.message}</small>)}
           </div>
 
-          <div className='grid grid-cols-1 gap-1'>
-            <label htmlFor="faculty" className='label'>Faculty</label>
-            <select className={`dark:bg-omni-light border-2 border-gray-300 h-10 p-2 rounded-lg transition-colors duration-200 focus:outline-none cursor-pointer ${errors?.faculty ? 'error-input' : 'focus:ring-omni-accent/20 focus:border-omni-accent'}`} name='faculty' 
+          <div className='flex flex-col gap-2'>
+            <label htmlFor="department" className='label'>Department</label>
+            <select className={`dark:bg-omni-light border-2 border-gray-300 h-10 p-2 rounded-lg transition-colors duration-200 focus:outline-none cursor-pointer disabled:bg-gray-50 disabled:cursor-not-allowed ${errors?.faculty ? 'error-input' : 'focus:ring-omni-accent/20 focus:border-omni-accent'}`} name='department' 
                     {...register('department', {
                       required: 'Field is required'
                     })}
-            disabled={mutation.isPending} 
+            disabled={mutation.isPending || !facultyValue} 
             >
               <option value=''>Select an option</option>
               {
-                isFaculty?.faculty.map((d,i) => (
-                  <option value={d?._id} key={i}>{d?.faculty}</option>
+                availableDepartment?.departments?.map((d) => (
+                  <option value={d?.department} key={d?._id}>{d?.department}</option>
                 ))
               }
             </select>
-            {errors?.faculty?.message && ( <small className='error'>{errors?.faculty?.message}</small>)}
+            {errors?.department?.message && ( <small className='error'>{errors?.department?.message}</small>)}
           </div>
 
             <div className='flex flex-col gap-2'>
@@ -228,8 +242,8 @@ const EditModal = ({ user, onClose }) => {
                 <option value="">Select an option</option>
                 <option value="married">Married</option>
                 <option value="single">Single</option>
-                <option value="divorced">Single</option>
-                <option value="complicated">Single</option>
+                <option value="divorced">Divorced</option>
+                <option value="complicated">Complicated</option>
             </select>
             {errors?.marital_status?.message && <small className='error'>{errors?.marital_status?.message}</small>}
             </div>
