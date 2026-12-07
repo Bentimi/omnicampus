@@ -1,12 +1,28 @@
-import { QueryClient, useMutation, useQueryClient } from '@tanstack/react-query'
+import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Calendar, Check, Edit, Mail, MapPin, Phone, PhoneCall, Save, User, X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { edit_User } from '../../services/userApi'
-import { toast } from 'react-toastify'
 import { formatDate } from '../../services/formatDate'
+import { getFaculties } from '../../services/facultyApi'
 
 const EditModal = ({ user, onClose }) => {
+    const [isFaculty, setIsFaculty] = useState(null);
+    const [isDepartment, setIsDepartment] = useState(null);
+
+    const { data: FacultyData } = useQuery({
+        queryKey: ['faculty'],
+        queryFn: () => getFaculties()
+    })
+
+    useEffect(() => {
+        if (FacultyData) {
+            setIsFaculty(FacultyData?.data)
+        }
+    }, [FacultyData])
+
+    console.log(FacultyData)
+
     // console.log(user)
     const { register, handleSubmit, control, reset, formState: { 
         isSubmitted, isLoading, errors 
@@ -25,6 +41,8 @@ const EditModal = ({ user, onClose }) => {
             state_Of_Origin: user?.state_Of_Origin || "",
             country: user?.country || "",
             address: user?.address || "",
+            faculty: user?.department?.faculty?._id || "",
+            department: user?.department?._id || "",
             // image: user?.image || "",
             dob: user?.dob ? formatDate(user.dob, 'normal') : ""
         }
@@ -46,6 +64,8 @@ const EditModal = ({ user, onClose }) => {
                 state_Of_Origin: user?.state_Of_Origin || "",
                 country: user?.country || "",
                 address: user?.address || "",
+                faculty: user?.department?.faculty?._id || "",
+                department: user?.department?._id || "",
                 dob: user?.dob ? formatDate(user.dob, 'normal') : ""
             })
         }
@@ -160,6 +180,42 @@ const EditModal = ({ user, onClose }) => {
             </select>
             {errors?.gender?.message && <small className='error'>{errors?.gender?.message}</small>}
             </div>
+
+            <div className='grid grid-cols-1 gap-1'>
+            <label htmlFor="faculty" className='label'>Faculty</label>
+            <select className={`dark:bg-omni-light border-2 border-gray-300 h-10 p-2 rounded-lg transition-colors duration-200 focus:outline-none cursor-pointer ${errors?.faculty ? 'error-input' : 'focus:ring-omni-accent/20 focus:border-omni-accent'}`} name='faculty' 
+                    {...register('faculty', {
+                      required: 'Field is required'
+                    })}
+            disabled={mutation.isPending} 
+            >
+              <option value=''>Select an option</option>
+              {
+                isFaculty?.faculty.map((d,i) => (
+                  <option value={d?._id} key={i}>{d?.faculty}</option>
+                ))
+              }
+            </select>
+            {errors?.faculty?.message && ( <small className='error'>{errors?.faculty?.message}</small>)}
+          </div>
+
+          <div className='grid grid-cols-1 gap-1'>
+            <label htmlFor="faculty" className='label'>Faculty</label>
+            <select className={`dark:bg-omni-light border-2 border-gray-300 h-10 p-2 rounded-lg transition-colors duration-200 focus:outline-none cursor-pointer ${errors?.faculty ? 'error-input' : 'focus:ring-omni-accent/20 focus:border-omni-accent'}`} name='faculty' 
+                    {...register('department', {
+                      required: 'Field is required'
+                    })}
+            disabled={mutation.isPending} 
+            >
+              <option value=''>Select an option</option>
+              {
+                isFaculty?.faculty.map((d,i) => (
+                  <option value={d?._id} key={i}>{d?.faculty}</option>
+                ))
+              }
+            </select>
+            {errors?.faculty?.message && ( <small className='error'>{errors?.faculty?.message}</small>)}
+          </div>
 
             <div className='flex flex-col gap-2'>
             <label htmlFor="marital_status" className='label'>Marital Status</label>
