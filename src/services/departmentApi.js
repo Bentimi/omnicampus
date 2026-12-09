@@ -8,7 +8,7 @@ const addDepartment = async (formData) => {
         return res?.data;
     } catch (e) {
         const err = e.response?.data?.message;
-        console.log(err);
+        // console.log(err);
         throw new Error(err);
     }
 }
@@ -20,7 +20,7 @@ const allDepartment = async () => {
         return res?.data;
     } catch (e) {
         const err = e.response?.data?.message;
-        console.log(err);
+        // console.log(err);
         throw new Error(err);
     }
 }
@@ -32,7 +32,7 @@ const editDepartment = async (departmentId, formData) => {
         return res?.data;
     } catch (e) {
         const err = e.response?.data?.message;
-        console.log(err);
+        // console.log(err);
         throw new Error(err);
     }
 }
@@ -44,7 +44,7 @@ const departmentStatus = async (departmentId) => {
         return res?.data;
     } catch (e) {
         const err = e.response?.data?.message;
-        console.log(err);
+        // console.log(err);
         throw new Error(err);
     }
 }
