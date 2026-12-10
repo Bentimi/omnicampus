@@ -3,7 +3,7 @@ import React from 'react'
 import { formatDate } from '../../services/formatDate'
 
 const ViewDepartmentModal = ({ onClose, data }) => {
-    console.log(data)
+    // console.log(data)
     const handleClose = () => {
         onClose()
     }

@@ -5,7 +5,7 @@ import TableWrapper from '../../components/Table/TableWrapper';
 import { useQuery } from '@tanstack/react-query';
 import { allDepartment } from '../../services/departmentApi';
 import { formatDate } from '../../services/formatDate';
-import { CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, XCircleIcon } from 'lucide-react';
+import { AlertTriangle, CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, XCircleIcon } from 'lucide-react';
 import StatCards from '../../components/cards/StatCards';
 import DepartmentActivation from '../../components/department/DepartmentActivation';
 import ViewDepartmentModal from '../../components/department/ViewDepartmentModal';
@@ -34,7 +34,7 @@ const DepartmentPage = () => {
     }
   }, [departmentData])
 
-  console.log(isDepartment) 
+  // console.log(isDepartment) 
   const department_Data = isDepartment?.departments || []
   // console.log(department_Data)
 
@@ -66,7 +66,7 @@ const DepartmentPage = () => {
     name: d?.department,
     isActive: d?.isActive,
     status: (
-      <p className={`${d?.isActive? 'bg-green-100 dark:bg-green-200 text-green-500' : 'bg-red-100 dark:bg-red-200 text-red-500'} w-[5em] flex justify-center items-center rounded-full font-semibold text-sm`}>
+      <p className={`${d?.isActive? 'bg-green-100 dark:bg-green-200 text-green-500' : 'bg-red-100 dark:bg-red-200 text-red-500'} w-[5em] flex justify-center items-center rounded-full font-bold text-sm`}>
         {
           d?.isActive ? 'Active' : 'Inactive'
         }
@@ -74,7 +74,7 @@ const DepartmentPage = () => {
     ),
     createdAt: formatDate(d?.createdAt, 'date'),
     actions: (
-        <div className='flex gap-1'>
+        <div className='flex gap-1 justify-center items-center'>
           <button 
           onClick={() => handleEdit(d)}
           type="button"
@@ -98,20 +98,21 @@ const DepartmentPage = () => {
   return (
     <>
     <div className='p-6 flex flex-col space-y-6'>
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2'>
-        <StatCards
-        number={isDepartment?.total} text='text-blue-600' 
-        icon={<Sigma color='blue' size={50} />} title='Total'
-        />
+      <div className='flex justify-center lg:justify-start'>
+      <div className='flex flex-wrap space-x-2.5 space-y-2.5'>
         <StatCards
         number={isDepartment?.activeTotal} text='text-green-800' 
-        icon={<CheckCircle2Icon color='green' size={50} />} title='Active'
+        icon={<CheckCircle2Icon color='green'/>} title='Active' color='bg-green-50'
         />
         <StatCards
         number={isDepartment?.inActiveTotal} text='text-red-600' 
-        icon={<XCircleIcon color='red' size={50} />} title='Inactive'
+        icon={<AlertTriangle color='red'/>} title='Inactive' color='bg-red-50'
         />
-        <StatCards />
+       <StatCards
+        number={isDepartment?.total} text='text-blue-600' 
+        icon={<Sigma color='blue'/>} title='Total' color='bg-blue-50'
+        />
+      </div>
       </div>
 
       <div className='flex justify-end items-center'>

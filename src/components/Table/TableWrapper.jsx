@@ -83,11 +83,11 @@ const TableWrapper = ({ header=[], keys=[], tableData=[], loading, filter=[] }) 
             disabled={!tableData?.length > 0}
             onChange={handlePageSizeChange}
             value={isPageSize} name="" id="" className={`border p-1 outline-none rounded-md focus:outline-none focus:ring-1 focus:ring-black focus:border-black focus-within:border-black dark:border-gray-800 dark:text-gray-400 dark:focus:ring-gray-400 ${!tableData?.length > 0 ? 'bg-gray-300 text-opacity-50' : 'cursor-pointer '}}`}>
-              <option value={1}>1</option>
+              {/* <option value={1}>1</option>
               <option value={2}>2</option>
-              <option value={3}>3</option>
+              <option value={3}>3</option> */}
               <option value={5}>5</option>
-              <option value={10}>10</option>
+              <option value={10}>10</option>  
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>

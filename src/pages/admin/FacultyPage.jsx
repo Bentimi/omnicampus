@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Modal from '../../components/Modal';
 import AddFaculty from '../../components/faculty/AddFaculty';
 import { formatDate } from '../../services/formatDate';
-import { Activity, ActivityIcon, CheckCircle, CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, Trash2Icon, X, XCircleIcon } from 'lucide-react';
+import { Activity, ActivityIcon, AlertTriangle, CheckCircle, CheckCircle2Icon, Edit2Icon, Eye, Plus, Sigma, Trash2Icon, X, XCircleIcon } from 'lucide-react';
 import StatCards from '../../components/cards/StatCards';
 import ViewFaculty from '../../components/faculty/ViewFaculty';
 import FacultyStatusModal from '../../components/faculty/FacultyStatusModal';
@@ -61,7 +61,7 @@ const FacultyPage = () => {
       name: d?.faculty,
       isActive: d?.isActive,
       status: (
-        <p className={`${d?.isActive? 'bg-green-100 dark:bg-green-200 text-green-500' : 'bg-red-100 dark:bg-red-200 text-red-500'} w-[5em] flex justify-center items-center rounded-full font-semibold text-sm`}>
+        <p className={`${d?.isActive? 'bg-green-100 dark:bg-green-200 text-green-500' : 'bg-red-100 dark:bg-red-200 text-red-500'} w-[5em] flex justify-center items-center rounded-full font-bold text-sm`}>
           {
             d?.isActive ? 'Active' : 'Inactive'
           }
@@ -101,19 +101,16 @@ const FacultyPage = () => {
   return (
     <>
       <div className='p-6'>
-        <div className='flex justify-center'>
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 space-y-3 space-x-2 p-2 justify-start'>
+        <div className='flex justify-center lg:justify-start'>
+          <div className='flex flex-wrap space-x-2.5 space-y-2.5'>
             <StatCards number={isFaculty?.activeTotal} text='text-green-800' 
-            icon={<CheckCircle2Icon color='green' size={50} />} title='Active'
+            icon={<CheckCircle2Icon color='green'/>} title='Active' color='bg-green-50'
             />
             <StatCards number={isFaculty?.inActiveTotal} text='text-red-600' 
-            icon={<XCircleIcon color='red' size={50} />} title='Inactive'
+            icon={<AlertTriangle color='red' />} title='Inactive' color='bg-red-50'
             />
             <StatCards number={isFaculty?.total} text='text-blue-600' 
-            icon={<Sigma color='blue' size={50} />} title='Total'
-            />
-            <StatCards number={isFaculty?.total} text='text-blue-600' 
-            icon={<Sigma color='blue' size={50} />} title='Total'
+            icon={<Sigma color='blue' />} title='Total' color='bg-blue-50'
             />
           </div>
         </div>

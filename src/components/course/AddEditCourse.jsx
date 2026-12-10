@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Edit2, Plus, PlusCircle, Save, X } from 'lucide-react'
-import React, { useEffect } from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form';
-import { addCourse } from '../../services/courseApi';
+import { addCourse, editCourse } from '../../services/courseApi';
 import { toast } from 'react-toastify';
 import { getFaculties } from '../../services/facultyApi';
+import Spinner from '../Spinner';
 
-const AddEditCourse = ({ onClose, type }) => {
+const AddEditCourse = ({ onClose, type, courseData }) => {
 
     const [isFaculty, setIsFaculty] = useState(null);
 
@@ -22,8 +22,6 @@ const AddEditCourse = ({ onClose, type }) => {
             setIsFaculty(facultyData?.data)
         }
     }, [facultyData])
-
-    console.log(isFaculty)
 
     const { register, handleSubmit, reset, watch, formState: {
         isLoading, isSubmitting, isSubmitted, errors
@@ -44,22 +42,18 @@ const AddEditCourse = ({ onClose, type }) => {
 
     const facultyValue = watch('faculty');
 
-    const fac = isFaculty?.faculty.map((item) => (
-        console.log(item.faculty)
-    ))
-
     // const selectedDepartment = isFaculty?.faculty?.find((item) => item._id === user?.department?.faculty)
 
     const availableDepartment = isFaculty?.faculty?.find((item) => item.faculty === facultyValue)
 
     useEffect(() => {
-        if (type === 'edit') {
+        if (type === 'edit' && courseData) {
             reset({
-                title: "",
-                code: "",
-                department: "",
-                faculty: "",
-                isActive: false
+                title: courseData?.title || "",
+                code: courseData?.code || "",
+                department: courseData?.department?.department || "",
+                faculty: courseData?.faculty?.faculty || "",
+                isActive: courseData?.isActive || false
             })
         } else {
             reset({
@@ -70,7 +64,7 @@ const AddEditCourse = ({ onClose, type }) => {
                 isActive: false
             })
         }
-    }, [type, reset])
+    }, [type, reset, courseData])
 
     const handleClose = () => {
         onClose()
@@ -79,9 +73,9 @@ const AddEditCourse = ({ onClose, type }) => {
 
     const queryClient = useQueryClient();
     const mutation = useMutation({
-        mutationFn: (FormData) => type === 'add' && addCourse(FormData),
+        mutationFn: (formData) => type === 'add'? addCourse(formData): editCourse(formData, courseData?._id) ,
         onSuccess: (res) => {
-            // queryClient.invalidateQueries({ queryKey: ['course'] })
+            queryClient.invalidateQueries({ queryKey: ['courses'] })
             toast.success(res?.message)
             handleClose()
           },
@@ -114,7 +108,7 @@ const AddEditCourse = ({ onClose, type }) => {
             </div>
             <main className='py-2'>
                 <form onSubmit={handleSubmit(onSubmit)}>
-                <div>
+                <div className='space-y-2'>
                     <div>
                         {
                             fields.map((item) => (
@@ -180,6 +174,13 @@ const AddEditCourse = ({ onClose, type }) => {
             </select>
             {errors?.department?.message && ( <small className='error'>{errors?.department?.message}</small>)}
           </div>
+          <div className='flex gap-1 items-center'>
+                    <label htmlFor="isActive" className="label">Active</label>
+                    <input type="checkbox" name="isActive" id="isActive" className='ml-2 cursor-pointer border rounded-md p-2 h-5 w-5'
+                    {...register('isActive')}
+                    disabled={isSubmitting}
+                    />
+                </div>
                 </div>
 
                 <div className='flex items-center justify-between gap-2 py-2'>
@@ -191,8 +192,13 @@ const AddEditCourse = ({ onClose, type }) => {
                 </button>
                 <button 
                 type='submit'
-                className='text-green-800 hover:bg-green-800 ease-in-out transition-colors delay-150 hover:text-white font-semibold cursor-pointer border w-full flex gap-2 items-center justify-center rounded-lg py-1 text-lg'>
-                    <Save /> Save
+                disabled={mutation.isPending}
+                className='text-green-800 hover:bg-green-800 ease-in-out transition-colors delay-150 hover:text-white font-semibold cursor-pointer border w-full flex gap-2 items-center justify-center rounded-lg py-1 text-lg disabled:opacity-70'>
+                    {
+                        mutation.isPending? <span className='flex gap-1 justify-center items-center'>
+                            <Spinner /> {type === 'add'? 'Saving...' : 'Updating...'}
+                        </span> : <span className='flex gap-1 justify-center items-center'><Save /> {type === 'add'? 'Save' : 'Update'}</span>
+                    }
                 </button>
             </div>
                 </form>
