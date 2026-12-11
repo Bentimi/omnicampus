@@ -6,10 +6,12 @@ import { formatDate } from '../../services/formatDate'
 import ProfileButton from './ProfileButton'
 import { IdCardIcon } from 'lucide-react'
 import { useEffect } from 'react'
+import IdCard from '../../pages/general/IdCard'
 
 const ProfileCards = ({ user }) => {
     const [isEditModal, setIsEditModal] = useState(false);
     const [isDeactivateModal, setIsDeactivateModal] = useState(false);
+    const [isIdCardModal, setIsIdCardModal] = useState(false);
 
     useEffect(() => {
         if (user && !user?.completed) {
@@ -18,10 +20,23 @@ const ProfileCards = ({ user }) => {
     }, [user])
 
     // console.log(user)
+
+    const handleIdCard = () => {
+        setIsIdCardModal(true);
+    }
+
+    // console.log(isIdCardModal)
   return (
     <>
         <div className='flex justify-end items-center p-4'>
-            <a href={user?.completed && ('/user/id-card')} className='flex space-x-2 items-center justify-center bg-omni-accent dark:bg-omni-navy p-2 text-omni-light font-semibold rounded-lg shadow-sm'><IdCardIcon /> <h1>View ID card</h1></a>
+            
+            <button 
+            type='button'
+            onClick={handleIdCard}
+            className='flex gap-2 font-semibold bg-omni-accent p-2 rounded-lg text-omni-light'>
+                <IdCardIcon /> ID Card
+            </button>
+            {/* <a href={!user?.completed && ('/user/id-card')} className={`flex space-x-2.5 items-center justify-center bg-omni-accent dark:bg-omni-navy p-2 text-omni-light font-semibold rounded-lg shadow-sm ${user?.completed? 'cursor-pointer' : 'cursor-not-allowed'}`}><IdCardIcon /> View ID card</a> */}
        </div>
        <div className='grid grid-cols-1 lg:grid-cols-2 items-center gap-5 p-4'>
         <div className='bg-white shadow-lg p-6 dark:border-omni-accent border-omni-navy border h-full dark:text-omni-light dark:bg-omni-navy dark:shadow-omni-light/10 rounded-lg'>
@@ -129,6 +144,13 @@ const ProfileCards = ({ user }) => {
        <div>
         <Modal isOpen={isEditModal} onClose={() => setIsEditModal(false)} children={<EditModal user={user} onClose={() => setIsEditModal(false)} />} />
         <Modal isOpen={isDeactivateModal} onClose={() => setIsDeactivateModal(false)} children={<Deactivate user={user} onClose={() => setIsDeactivateModal(false)} />} />
+        <Modal
+        isOpen={isIdCardModal}
+        onClose={() => setIsIdCardModal(false)}
+        children={<IdCard
+            onClose={() => setIsIdCardModal(false)}
+            />}
+         />
        </div>
     </>
   )

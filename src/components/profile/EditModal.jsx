@@ -120,8 +120,8 @@ const EditModal = ({ user, onClose }) => {
         reset()
     }
   return (
-    <div className={`${onClose ? 'block' : 'hidden'}`}>
-    <span className='flex items-center justify-between text-2xl font-semibold py-3 dark:text-omni-light w-[20em] lg:w-[25em]'>
+    <div className={`${onClose ? 'block' : 'hidden'} w-[20em] lg:w-[40em]`}>
+    <span className='flex items-center justify-between text-2xl font-semibold py-3 dark:text-omni-light w-full'>
         <span className='flex items-center gap-2'>
             <Edit />
             EditModal

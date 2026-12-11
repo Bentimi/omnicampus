@@ -10,7 +10,7 @@ const ViewCourseDetails = ({ onClose, courseData }) => {
     console.log(courseData)
   return (
     <>
-        <div className="w-100 md:w-[30rem]">
+        <div className="w-100 md:w-120">
         <div className="flex justify-between py-1">
             <h1 className="font-semibold">Course Details</h1>
             <button
