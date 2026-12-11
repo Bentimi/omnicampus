@@ -1,15 +1,13 @@
 import { X } from "lucide-react"
 import { formatDate } from "../../services/formatDate"
-import Modal from "../Modal"
-import AddEditCourse from "./AddEditCourse"
-import { useState } from "react"
-import { QueryClient } from "@tanstack/react-query"
 
 
 const ViewCourseDetails = ({ onClose, courseData }) => {
     const handleClose = () => {
         onClose()
     }
+
+    console.log(courseData)
   return (
     <>
         <div className="w-100 md:w-[30rem]">
@@ -64,7 +62,7 @@ const ViewCourseDetails = ({ onClose, courseData }) => {
             </div>
             <div>
                 <label htmlFor="" className="label">Lecturer In-charge</label>
-                <h1 className="font-semibold">{courseData?.leturerInCharge ?? "Not Provided"}</h1>
+                <h1 className="font-semibold">{courseData?.lecturerInCharge ? `${courseData?.lecturerInCharge?.first_name} ${courseData?.lecturerInCharge?.last_name}` : "Not Provided" }</h1>
             </div>
             <div>
                 <label htmlFor="" className="label">Status</label>

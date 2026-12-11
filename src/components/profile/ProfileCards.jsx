@@ -1,18 +1,28 @@
-import { Ban, Pen } from 'lucide-react'
 import { useState } from 'react'
 import Modal from '../Modal'
 import EditModal from './EditModal'
 import Deactivate from './Deactivate'
 import { formatDate } from '../../services/formatDate'
 import ProfileButton from './ProfileButton'
+import { IdCardIcon } from 'lucide-react'
+import { useEffect } from 'react'
 
 const ProfileCards = ({ user }) => {
     const [isEditModal, setIsEditModal] = useState(false);
     const [isDeactivateModal, setIsDeactivateModal] = useState(false);
 
-    console.log(user)
+    useEffect(() => {
+        if (user && !user?.completed) {
+            setIsEditModal(true)
+        }
+    }, [user])
+
+    // console.log(user)
   return (
     <>
+        <div className='flex justify-end items-center p-4'>
+            <a href={user?.completed && ('/user/id-card')} className='flex space-x-2 items-center justify-center bg-omni-accent dark:bg-omni-navy p-2 text-omni-light font-semibold rounded-lg shadow-sm'><IdCardIcon /> <h1>View ID card</h1></a>
+       </div>
        <div className='grid grid-cols-1 lg:grid-cols-2 items-center gap-5 p-4'>
         <div className='bg-white shadow-lg p-6 dark:border-omni-accent border-omni-navy border h-full dark:text-omni-light dark:bg-omni-navy dark:shadow-omni-light/10 rounded-lg'>
             <div className='flex justify-between items-center'>
@@ -111,6 +121,10 @@ const ProfileCards = ({ user }) => {
             </div>
         </div>
        </div>
+
+       {/* <div>
+        <IdCard />
+       </div> */}
 
        <div>
         <Modal isOpen={isEditModal} onClose={() => setIsEditModal(false)} children={<EditModal user={user} onClose={() => setIsEditModal(false)} />} />

@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Calendar, FolderArchive, FolderEdit, Mail, MapPin, Phone, Save, User, UserPlus2, X } from 'lucide-react'
-import React from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { add_user } from '../../services/userApi'

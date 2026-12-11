@@ -26,12 +26,13 @@ const allCourses = async () => {
 
 const editCourse = async (formData, id) => {
     try {
+        // console.log(formData)
         const res = await api.patch(`/course/${id}`, formData)
         const msg = res?.data?.message;
         return res?.data;
     } catch (e) {
         const err = e.response?.data?.message;
-        // console.log(err)
+        console.log(err)
         throw new Error(err);
     }
 }

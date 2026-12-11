@@ -23,7 +23,7 @@ const AddEditCourse = ({ onClose, type, courseData }) => {
         }
     }, [facultyData])
 
-    const { register, handleSubmit, reset, watch, formState: {
+    const { register, resetField, handleSubmit, reset, watch, formState: {
         isLoading, isSubmitting, isSubmitted, errors
     } } = useForm({
         mode: 'onChange',
@@ -41,10 +41,18 @@ const AddEditCourse = ({ onClose, type, courseData }) => {
     })
 
     const facultyValue = watch('faculty');
+    const departmentValue = watch('department');
 
-    // const selectedDepartment = isFaculty?.faculty?.find((item) => item._id === user?.department?.faculty)
-
+    
     const availableDepartment = isFaculty?.faculty?.find((item) => item.faculty === facultyValue)
+    const selectedDepartment = availableDepartment?.departments?.find((dept) => dept?.department  === departmentValue)
+    const selectedUsers = selectedDepartment?.users?.filter((user) => user.role === 'lecturer')
+    // console.log(availableDepartment?.departments)
+    // console.log(selectedDepartment)
+    // console.log(selectedUsers)
+    // console.log(isFaculty)
+
+    console.log(courseData?.lecturerInCharge?._id)
 
     useEffect(() => {
         if (type === 'edit' && courseData) {
@@ -53,7 +61,8 @@ const AddEditCourse = ({ onClose, type, courseData }) => {
                 code: courseData?.code || "",
                 department: courseData?.department?.department || "",
                 faculty: courseData?.faculty?.faculty || "",
-                isActive: courseData?.isActive || false
+                isActive: courseData?.isActive || false,
+                lecturerInCharge: courseData?.lecturerInCharge?._id || ''
             })
         } else {
             reset({
@@ -61,7 +70,8 @@ const AddEditCourse = ({ onClose, type, courseData }) => {
                 code: "",
                 department: "",
                 faculty: "",
-                isActive: false
+                isActive: false,
+                lecturerInCharge: ''
             })
         }
     }, [type, reset, courseData])
@@ -138,7 +148,8 @@ const AddEditCourse = ({ onClose, type, courseData }) => {
                     {...facultyRegister}
                     onChange={(e) => {
                         facultyRegister.onChange(e);
-                        resetField('department', { defaultValue: '' })
+                        resetField('department', { defaultValue: '' }),
+                        resetField('lecturerInCharge', { defaultValue: '' })
                     }}
             disabled={mutation.isPending} 
             >
@@ -174,6 +185,25 @@ const AddEditCourse = ({ onClose, type, courseData }) => {
             </select>
             {errors?.department?.message && ( <small className='error'>{errors?.department?.message}</small>)}
           </div>
+          
+          <div className='flex flex-col gap-2'>
+            <label htmlFor="lecturerInCharge" className='label'>Lecturer Incharge</label>
+            <select className={`dark:bg-omni-light border-2 border-gray-300 h-10 p-2 rounded-lg transition-colors duration-200 focus:outline-none cursor-pointer ${errors?.faculty ? 'error-input' : 'focus:ring-omni-accent/20 focus:border-omni-accent'}`} name='lecturerInCharge' 
+                    {...register('lecturerInCharge', {
+                      required: 'Field is required'
+                    })}
+            disabled={mutation.isPending || !selectedUsers} 
+            >
+              <option value=''>Select an option</option>
+              {
+                selectedUsers?.map((d, i) => (
+                  <option value={d?._id} key={i}>{d?.first_name} {d?.last_name}</option>
+                ))
+              }
+            </select>
+            {errors?.lecturerInCharge?.message && ( <small className='error'>{errors?.lecturerInCharge?.message}</small>)}
+          </div>
+
           <div className='flex gap-1 items-center'>
                     <label htmlFor="isActive" className="label">Active</label>
                     <input type="checkbox" name="isActive" id="isActive" className='ml-2 cursor-pointer border rounded-md p-2 h-5 w-5'
